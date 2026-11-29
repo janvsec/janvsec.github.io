@@ -43,6 +43,8 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <!-- Footer wordmark font, subset to only the letters it uses (keep text= in sync with CONFIG.wordmark.text) -->
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&text=JANVSEC&display=swap" rel="stylesheet">
+  <!-- Name font (hero heading), subset to only the letters of the name – keep text= in sync with the <h1> -->
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&text=J%C3%A1n%20Vojvoda&display=swap" rel="stylesheet">
 
   <script type="application/ld+json">
   {
@@ -370,10 +372,12 @@
 
     .eyebrow { font-family: var(--mono); font-size: 13px; color: var(--red); margin-bottom: 22px; }
     .hero h1 {
-      font-size: clamp(3rem, 7vw, 6rem);
-      font-weight: 600;
-      letter-spacing: -.045em;
+      font-family: 'Archivo', var(--sans);
+      font-size: clamp(3rem, 7vw, 6rem); /* the name is ~5.7× its font size wide: 96px ≈ 545px, inside the 640px column */
+      font-weight: 800;
+      letter-spacing: -.04em;
       line-height: .95;
+      white-space: nowrap;
     }
     .handle { margin-top: 18px; font-family: var(--mono); font-size: 14px; color: var(--text-3); }
     .lead { margin-top: 26px; max-width: 30em; font-size: 1.1875rem; line-height: 1.6; color: var(--text-2); }
@@ -1113,7 +1117,7 @@
     .og .hero-frame { min-height: 100vh; padding-top: 0; }
     .og .hero-grid { padding: 0 64px 0 80px; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 16px; }
     .og .globe-slot { max-width: 540px; }
-    .og .hero h1 { font-size: 100px; }
+    .og .hero h1 { font-size: 92px; }
     .og .eyebrow { font-size: 18px; margin-bottom: 28px; }
     .og .handle { font-size: 20px; margin-top: 22px; }
     .og .og-only { display: block; margin-top: 56px; font-family: var(--mono); font-size: 20px; color: var(--text-2); }
