@@ -62,7 +62,7 @@
         "worksFor": { "@type": "Organization", "name": "PARTNER ASISTENT, s.r.o." },
         "affiliation": { "@type": "EducationalOrganization", "name": "Cirkevná spojená škola Dolný Kubín" },
         "address": { "@type": "PostalAddress", "addressLocality": "Dolný Kubín", "addressCountry": "SK" },
-        "knowsAbout": ["Cybersecurity", "Penetration testing", "Digital forensics", "Capture the Flag"],
+        "knowsAbout": ["Cybersecurity", "Penetration testing", "Digital forensics", "Capture the Flag", "Web development"],
         "award": ["2nd place, Startup Weekend Žilina #13 (2026)"],
         "sameAs": [
           "https://github.com/janvsec",
@@ -808,6 +808,14 @@
     /* =========================================================
        Experience
        ========================================================= */
+    .talk.web { margin-top: 20px; }
+    .talk.web .talk-body { grid-template-columns: minmax(0, 1fr); }
+    .web-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 0 56px; margin-bottom: -14px; }
+    .web-list > div { padding: 14px 0; border-top: 1px solid var(--line); }
+    .web-list > .wide { grid-column: 1 / -1; }
+    .web-list dt { font-family: var(--mono); font-size: 12.5px; color: var(--text-3); }
+    .web-list dd { margin-top: 4px; font-size: 15px; }
+
     .xp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
     .xp { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--r); padding: 28px; }
     .xp-top { display: flex; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 12.5px; color: var(--text-3); }
@@ -1188,7 +1196,7 @@
             <p class="eyebrow rv" style="--d:0" data-key="h.eye" data-scramble>Kybernetická bezpečnosť · Slovensko</p>
             <h1 class="rv" style="--d:1" id="h-name">Ján Vojvoda</h1>
             <p class="handle rv" style="--d:2">@janvsec · he/him</p>
-            <p class="lead rv" style="--d:3" data-key="h.bio">Som <strong>študent IT</strong> zo Slovenska so zameraním na kybernetickú bezpečnosť – útok aj obranu. Píšem vlastné nástroje, trénujem na TryHackMe a súťažím v CTF.</p>
+            <p class="lead rv" style="--d:3" data-key="h.bio">Som <strong>študent IT</strong> zo Slovenska so zameraním na kybernetickú bezpečnosť – útok aj obranu. Píšem vlastné nástroje, tvorím weby, trénujem na TryHackMe a súťažím v CTF.</p>
             <div class="actions rv" style="--d:4">
               <a class="btn btn-primary" href="#contact"><span data-key="h.cta1">Kontaktujte ma</span><span class="arrow" aria-hidden="true">→</span></a>
               <a class="btn" href="#projects" data-key="h.cta2">Pozrieť projekty</a>
@@ -1297,6 +1305,23 @@
             <div class="proj-foot"><span>Python</span><span class="proj-go">GitHub ↗</span></div>
           </a>
         </div>
+
+        <article class="talk web rv">
+          <div class="talk-body">
+            <div class="talk-top"><span data-key="wb.type">Weby</span><span>HTML · CSS · JS · PHP · Python</span></div>
+            <div>
+              <h3 data-key="wb.t">Tvorba a správa webov</h3>
+              <p class="talk-desc" data-key="wb.d">Osobné a firemné weby od návrhu cez vývoj až po správu.</p>
+            </div>
+            <dl class="web-list">
+              <div><dt>Frontend</dt><dd data-key="wb.1">Responzívne weby na mieru v HTML, CSS a JavaScripte</dd></div>
+              <div><dt>Backend</dt><dd data-key="wb.2">Jednoduché serverové riešenia v PHP a Pythone</dd></div>
+              <div><dt>WordPress</dt><dd data-key="wb.3">Tvorba a úprava stránok</dd></div>
+              <div><dt data-key="wb.4t">Správa</dt><dd data-key="wb.4">Aktualizácia obsahu a údržba webov</dd></div>
+              <div class="wide"><dt data-key="wb.5t">Vlastný CMS · vo vývoji</dt><dd data-key="wb.5">Ľahký a vysoko prispôsobiteľný redakčný systém ako alternatíva k WordPressu</dd></div>
+            </dl>
+          </div>
+        </article>
       </section>
 
       <!-- ================= Results ================= -->
@@ -1785,7 +1810,7 @@ VKfFgrEh2/HRAEj3nkm5K187x0qPAQDInfeXfp4rBCeVJrl/va5s8kB8CcHK3DCU
           'skip': 'Skip to content',
           'nav.proj': 'Projects', 'nav.res': 'Results', 'nav.talk': 'Talks', 'nav.cert': 'Certifications', 'nav.exp': 'Experience', 'nav.con': 'Contact',
           'h.eye': 'Cybersecurity · Slovakia',
-          'h.bio': 'I’m an <strong>IT student</strong> from Slovakia focused on cybersecurity – both offense and defense. I build my own tools, train on TryHackMe and compete in CTFs.',
+          'h.bio': 'I’m an <strong>IT student</strong> from Slovakia focused on cybersecurity – both offense and defense. I build my own tools, make websites, train on TryHackMe and compete in CTFs.',
           'h.cta1': 'Get in touch', 'h.cta2': 'View projects',
           'st.loc': 'Location', 'st.now': 'Currently', 'st.thmv': 'Top 4%', 'st.thms': 'Platinum league',
           'u.pts': ['{n} point', '{n} points'],
@@ -1800,6 +1825,13 @@ VKfFgrEh2/HRAEj3nkm5K187x0qPAQDInfeXfp4rBCeVJrl/va5s8kB8CcHK3DCU
           'p6': 'Lightweight network scanner for discovering devices on a subnet.',
           'p7': 'Targeted wordlist generator with Slovak morphology. Ranks every guess by odds learned from real password leaks.',
           'p8': 'Scans a whole CTF challenge folder for flags, including ones hidden in Base64, hex, URL encoding or ROT13.',
+          'wb.type': 'Websites', 'wb.t': 'Web development and management',
+          'wb.d': 'Personal and business websites, from design and development to ongoing management.',
+          'wb.1': 'Custom responsive websites in HTML, CSS and JavaScript',
+          'wb.2': 'Lightweight server-side solutions in PHP and Python',
+          'wb.3': 'Site setup and customization',
+          'wb.4t': 'Management', 'wb.4': 'Content updates and maintenance',
+          'wb.5t': 'Custom CMS · in development', 'wb.5': 'A lightweight, highly customizable alternative to WordPress',
           'k.res': 'Results', 's.res.t': 'Verifiable results',
           's.res.d': 'Regular training on TryHackMe, 2nd place at Startup Weekend Žilina and a placement in Slovakia’s national CyberGame CTF.',
           'thm.note': 'SEC0 certified · working toward SEC1', 'thm.btn': 'Profile', 'asof': 'as of',
