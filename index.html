@@ -1230,7 +1230,7 @@
           <a class="status-item" href="#results">
             <span class="status-label">CyberGame 2026</span>
             <span class="status-value">#41</span>
-            <span class="status-sub" data-plural="u.pts" data-count="points">7 830 bodov</span>
+            <span class="status-sub" data-plural="u.pts" data-count="points">7 853 bodov</span>
           </a>
         </div>
       </div>
@@ -1381,7 +1381,7 @@
           </div>
         </article>
 
-        <!-- CyberGame numbers marked data-ctf are calculated from CONFIG.ctf.solves -->
+        <!-- CyberGame numbers marked data-ctf come from CONFIG.ctf (total and solves) -->
         <article class="panel rv">
           <div class="panel-head">
             <div>
@@ -1392,7 +1392,7 @@
           </div>
           <div class="kpis">
             <div class="kpi"><div class="kpi-val" data-scramble>#41</div><div class="kpi-label" data-key="ctf.k1">Umiestnenie</div></div>
-            <div class="kpi"><div class="kpi-val" data-ctf="points" data-scramble>7 830</div><div class="kpi-label" data-key="ctf.k2">Bodov</div></div>
+            <div class="kpi"><div class="kpi-val" data-ctf="points" data-scramble>7 853</div><div class="kpi-label" data-key="ctf.k2">Bodov</div></div>
             <div class="kpi"><div class="kpi-val" data-ctf="count" data-scramble>35</div><div class="kpi-label" data-key="ctf.k3">Vyriešených úloh</div></div>
             <div class="kpi"><div class="kpi-val" data-key="ctf.k4v" data-scramble>56 %</div><div class="kpi-label" data-key="ctf.k4">Úspešnosť</div></div>
           </div>
@@ -1740,6 +1740,7 @@ VKfFgrEh2/HRAEj3nkm5K187x0qPAQDInfeXfp4rBCeVJrl/va5s8kB8CcHK3DCU
         },
 
         ctf: {
+          total: 7853,
           from: '2026-05-05',  // chart window start (inclusive)
           to: '2026-05-10',    // chart window end (exclusive)
           // CyberGame 2026 solves: [challenge, category, points, 'YYYY-MM-DDTHH:MM']
@@ -1916,7 +1917,7 @@ VKfFgrEh2/HRAEj3nkm5K187x0qPAQDInfeXfp4rBCeVJrl/va5s8kB8CcHK3DCU
       const catColor = c => css.getPropertyValue('--c-' + c).trim() || '#888';
       const CAT_ORDER = ['off', 'for', 'cry', 'mal', 'osi'];
       const SOLVES = CONFIG.ctf.solves;
-      const CTF_TOTAL = SOLVES.reduce((s, x) => s + x[2], 0);
+      const CTF_TOTAL = CONFIG.ctf.total;
       const SITE_URL = ($('link[rel="canonical"]') || {}).href || location.href;
 
       // Slovak texts come from the HTML itself (single source of truth)
@@ -2078,7 +2079,7 @@ VKfFgrEh2/HRAEj3nkm5K187x0qPAQDInfeXfp4rBCeVJrl/va5s8kB8CcHK3DCU
         });
         if (pts.length) {
           const lp = pts[pts.length - 1];
-          s += '<text class="fin" x="' + (lastX - 10).toFixed(1) + '" y="' + (Y(lp.cum) - 12).toFixed(1) + '" text-anchor="end">' + f.format(lp.cum) + '</text>';
+          s += '<text class="fin" x="' + (lastX - 10).toFixed(1) + '" y="' + (Y(lp.cum) - 12).toFixed(1) + '" text-anchor="end">' + f.format(CTF_TOTAL) + '</text>';
         }
         s += '<line id="ctfGuide" x1="0" x2="0" y1="' + m.t + '" y2="' + Y(0).toFixed(1) + '" stroke="rgba(255,255,255,.25)" stroke-dasharray="3 3" visibility="hidden"/>';
         s += '<circle id="ctfHi" r="5.5" fill="none" stroke="#ededef" stroke-width="1.5" visibility="hidden"/>';
